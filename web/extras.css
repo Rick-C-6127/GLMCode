@@ -1,0 +1,25 @@
+#popup.extras-menu{min-width:0;width:173px;max-height:calc(100vh - 12px);padding:6px;border:0;border-radius:17px;box-shadow:0 0 0 1px var(--line),0 8px 18px #0001;background:color-mix(in srgb,var(--bg) 97%,transparent);backdrop-filter:blur(16px)}
+#popup.extras-menu .choice{height:28.5px;gap:6px;padding:0 8px;font-size:13px;font-weight:400}
+#popup.extras-menu hr{margin:4px -6px}
+.extra-glyph{width:16px;height:16px;color:var(--nav)}
+.extra-glyph svg[stroke]{stroke-width:1.55}
+body:has(#popup.extras-menu:not([hidden])) #side [data-act=extras]{background:var(--select)}
+.extra-options{margin-bottom:16px}
+.extra-options label{display:flex;align-items:center;gap:9px;min-height:39px;cursor:pointer;border-bottom:1px solid var(--line)}
+#sheet .extra-options input{appearance:none;width:32px;height:19px;padding:2px;margin:0 0 0 auto;background:var(--stroke);border:0;border-radius:20px;cursor:pointer;transition:background .2s}
+#sheet .extra-options input:checked{background:var(--accent)}
+.extra-options input:before{display:block;content:"";width:15px;height:15px;background:white;border-radius:50%;box-shadow:0 1px 2px #0002;transition:transform .2s}
+.extra-options input:checked:before{transform:translateX(13px)}
+.extra-task label,.extra-calculator label{font-size:13px;min-width:0;flex:1}
+.extra-task .row{align-items:flex-end;gap:12px}
+.extra-task .row button{margin-bottom:15px}
+.extra-reminders .row{border-top:1px solid var(--line);gap:12px;padding:12px 0}
+.extra-reminders .row div{flex:1;min-width:0;overflow-wrap:anywhere}
+.extra-reminders strong,.extra-reminders small{display:block;font-weight:400}
+.extra-reminders small{font-size:12px;color:var(--muted)}
+.extra-reminders>p{text-align:center;padding:16px;background:var(--side);border-radius:14px}
+.extra-calculator>div:first-child{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.extra-calculator output{display:block;background:var(--side);border-radius:14px;padding:22px 16px;font-weight:500;text-align:center;font-size:16px;overflow-wrap:anywhere}
+.extra-calculator .row{margin-top:8px}
+#extra-notice{position:fixed;top:calc(var(--bar) + 16px);right:16px;max-width:min(330px,90vw);max-height:50vh;overflow:auto;z-index:60;box-shadow:var(--shadow);border:1px solid var(--line);padding:10px 16px 15px;border-radius:16px;background:var(--bg);overflow-wrap:anywhere}
+#extra-notice .row{margin-bottom:5px;color:var(--muted);min-width:182px}

@@ -1,0 +1,74 @@
+#skydive-voice.mini-voice{
+  --mv-card:#fffffff2;--mv-text:#202428;--mv-dim:#656a70;--mv-hair:#17212d12;--mv-hover:#f3f3f3;
+  --mv-elevation:0 4px 17px #13192227,0 1px 5px #1319220a;
+  position:fixed;inset:auto;margin:0;padding:0;border:none;box-shadow:none;
+  width:min(120px,100vw - 16px);height:40px;z-index:150;background:none;
+  color:var(--mv-text);font:13px/1.25 "Segoe UI Variable","Segoe UI","Microsoft YaHei UI",sans-serif;
+  transition:left .24s cubic-bezier(.2,.72,.18,1),top .24s cubic-bezier(.2,.72,.18,1);
+  user-select:none;-webkit-app-region:no-drag
+}
+:root[data-theme=dark] #skydive-voice.mini-voice{
+  --mv-card:#2d2e30f5;--mv-text:#f2f3f4;--mv-dim:#c1c3c6;--mv-hair:#ffffff1c;--mv-hover:#ffffff15;
+  --mv-elevation:0 6px 21px #0006,0 1px 6px #0002
+}
+#skydive-voice.mini-voice[hidden],#skydive-voice.mini-voice [hidden]{display:none!important}
+#skydive-voice.mini-voice.mv-dragging{transition:none}
+.mini-voice :is(.mv-controls,.mv-toast,.mv-options){
+  box-sizing:border-box;border-radius:30px;background:var(--mv-card);backdrop-filter:blur(12px);
+  box-shadow:var(--mv-elevation);outline:1px solid var(--mv-hair);outline-offset:-1px
+}
+.mini-voice .mv-controls{
+  height:100%;display:flex;align-items:center;justify-content:space-around;cursor:grab;touch-action:none;
+  animation:mv-appear .21s cubic-bezier(.2,.75,.27,1) both
+}
+#skydive-voice.mini-voice button{
+  display:flex;align-items:center;justify-content:center;position:relative;
+  margin:0;padding:0;height:32px;border:none;background:none;color:inherit;border-radius:20px;
+  text-align:center;font:inherit;cursor:pointer;transition:background .16s,transform .16s
+}
+#skydive-voice.mini-voice .mv-controls button{width:min(32px,30%);touch-action:none}
+#skydive-voice.mini-voice button:hover,#skydive-voice.mini-voice.mv-recording [data-mini=toggle]{background:var(--mv-hover)}
+#skydive-voice.mini-voice button:focus-visible{outline:2px solid var(--accent,#046ddf);outline-offset:0}
+#skydive-voice.mini-voice.mv-dragging .mv-controls button{cursor:grabbing}
+.mini-voice .mv-controls::before,.mini-voice .mv-controls::after{
+  position:absolute;top:10px;bottom:10px;left:33.33%;content:"";width:1px;
+  background:var(--mv-hair);pointer-events:none;transition:opacity .17s
+}
+.mini-voice .mv-controls::after{left:66.67%}
+.mini-voice.mv-expanded .mv-controls::before,.mini-voice.mv-expanded .mv-controls::after{opacity:0}
+.mini-voice .mv-controls button>span{
+  position:absolute;display:grid;place-items:center;pointer-events:none;
+  transition:opacity .15s,transform .24s cubic-bezier(.2,.76,.24,1)
+}
+.mini-voice .mv-controls svg{display:block;width:20px;height:20px;pointer-events:none}
+.mini-voice .mv-dot{width:11px;height:11px;border-radius:50%;background:currentColor}
+.mini-voice:not(.mv-recording) .mv-dot,.mini-voice.mv-recording .mv-wave,
+.mini-voice:not(.mv-expanded) .mv-arrow,.mini-voice.mv-expanded .mv-bell{opacity:0;transform:scale(.68)}
+.mini-voice .mv-count{
+  position:absolute;top:-3px;left:11px;min-width:12px;height:12px;padding:0 3px;
+  color:white;background:#006de6;border-radius:9px;font:500 9px/12px "Segoe UI Variable","Segoe UI","Microsoft YaHei UI",sans-serif;
+  animation:mv-appear .2s ease-out
+}
+.mini-voice .mv-count.mv-many{left:7px}
+.mini-voice .mv-toast,.mini-voice .mv-options{
+  position:absolute;bottom:calc(100% + 12px);left:var(--mv-center,50%);translate:-50% 0
+}
+.mini-voice .mv-toast{
+  width:min(330px,100vw - 16px);min-height:56px;display:flex;flex-direction:column;justify-content:center;
+  gap:1px;padding:10px 17px;pointer-events:none;opacity:0;transform:translateY(5px) scale(.975);
+  transition:opacity .17s,transform .22s cubic-bezier(.2,.72,.2,1)
+}
+.mini-voice .mv-toast b,.mini-voice .mv-toast span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mini-voice .mv-toast b{font-weight:600}
+.mini-voice .mv-toast span{color:var(--mv-dim)}
+.mini-voice .mv-toast.mv-live span{text-overflow:clip}
+.mini-voice .mv-toast.mv-overflow span{mask-image:linear-gradient(90deg,transparent,#000 14px)}
+.mini-voice .mv-toast.mv-visible{opacity:1;transform:none}
+.mini-voice .mv-options{left:50%;width:100%;padding:5px;border-radius:15px;animation:mv-appear .14s ease-out}
+#skydive-voice.mini-voice .mv-options button{width:100%;height:29px;border-radius:10px;font-size:12px}
+.mini-voice.mv-below :is(.mv-toast,.mv-options){bottom:auto;top:calc(100% + 12px)}
+.mini-voice:has(.mv-options:not([hidden])) .mv-toast{visibility:hidden}
+@keyframes mv-appear{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){
+  #skydive-voice.mini-voice,#skydive-voice.mini-voice *{animation:none!important;transition:none!important}
+}

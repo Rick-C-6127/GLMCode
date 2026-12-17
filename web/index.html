@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GLMCode</title>
+<link rel="icon" href="/assets/GLMCode.ico">
+<link rel="stylesheet" href="/main.css">
+<link rel="stylesheet" href="/file-diff.css">
+<link rel="stylesheet" href="/progress-preview.css">
+<link rel="stylesheet" href="/power.css">
+<link rel="stylesheet" href="/settings.css">
+<link rel="stylesheet" href="/menus.css">
+<link rel="stylesheet" href="/children.css">
+<link rel="stylesheet" href="/welcome.css">
+<link rel="stylesheet" href="/upscale.css">
+<link rel="stylesheet" href="/gallery.css">
+<link rel="stylesheet" href="/session.css">
+<link rel="stylesheet" href="/viewed.css">
+<link rel="stylesheet" href="/extras.css">
+<link rel="stylesheet" href="/computer.css">
+<link rel="stylesheet" href="/mini-voice.css">
+</head>
+<body>
+<div id="topbar"></div>
+<aside id="side"></aside>
+<main>
+<header id="header"></header>
+<div id="stage">
+<section id="hero"></section>
+<div id="log" aria-live="polite"></div>
+<nav id="turns" aria-label="按提问跳转" hidden></nav>
+<div id="dock">
+<button id="latest" data-act="latest" type="button" title="回到底部" aria-label="回到底部" hidden></button>
+<div id="location-bar" hidden></div>
+<div id="queue" aria-live="polite" hidden></div>
+<button type="button" id="file-progress" data-act="children" data-val="changes" aria-live="polite" aria-atomic="true" hidden></button>
+<div id="composer">
+<div id="attachments"></div>
+<textarea id="prompt" autofocus rows="1" aria-label="发送消息" placeholder="描述任务，输入 @ 引用文件或 / 使用快捷操作"></textarea>
+<div id="tools"></div>
+</div>
+<div id="foot"></div>
+</div>
+</div>
+</main>
+<section id="inspector" hidden></section>
+<div id="turnTip" role="tooltip" hidden></div>
+<div id="popup" hidden></div>
+<dialog id="sheet"></dialog>
+<dialog id="settings"></dialog>
+<div role="status" id="toast"></div>
+<input type="file" id="picker" multiple hidden>
+<script type="module" src="/app.mjs"></script>
+</body>
+</html>

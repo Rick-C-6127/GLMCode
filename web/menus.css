@@ -1,0 +1,36 @@
+#side .section-toggle{min-width:0;max-width:calc(100% - 30px);gap:3px;margin-left:-5px;padding:2px 5px;border-radius:6px;line-height:21px}
+#side .section-toggle .ico{transition:transform .14s}
+#side .section-toggle[aria-expanded=false] .ico{transform:rotate(-90deg)}
+#side .group-contents>.thread{padding-left:8px}
+#side:has(.group-contents .thread.selected) .recent-list .thread.selected:not(:hover,:has(.sidebar-more[aria-expanded=true])){background:transparent}
+#side .sidebar-section+.sidebar-section{margin-top:12px}
+#side .thread.unread .cut{font-weight:600}
+#side .unread-dot{display:block;flex:none;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+#side .workspace:not(:hover,:focus-within,:has([aria-expanded=true].sidebar-more)) .ib{display:none}
+#side .workspace .ib+.ib{margin-left:-5px}
+#side .workspace:has([aria-expanded=true].sidebar-more) .ib{visibility:visible}
+#side .thread:has([aria-expanded=true].sidebar-more) .age{display:none}
+#side .sidebar-more[aria-expanded=true]{display:inline-flex;background:var(--hover);color:var(--text)}
+#side :is(.workspace,.thread):has(.sidebar-more[aria-expanded=true]){background:var(--select)}
+.sidebar-menu{
+  position:fixed;z-index:14;width:181px;max-width:calc(100vw - 14px);max-height:calc(100dvh - 14px);
+  background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:0 4px 11px #0000000d,0 1px 2px #00000008;
+  padding:6px;overflow:auto;overscroll-behavior:contain;outline:none;user-select:none;-webkit-app-region:no-drag;
+  font-size:13px;line-height:1.35;animation:sidebar-fade .11s ease-out
+}
+.sidebar-menu.project-menu{width:193px}
+.sidebar-menu.nested-menu{width:max-content;min-width:min(168px,95vw);max-width:min(270px,95vw)}
+.sidebar-menu button{display:flex;width:100%;height:30.4px;justify-content:flex-start;padding:0 10px 0 6px;gap:7px;border-radius:9px;text-align:left}
+.sidebar-menu button:is(:hover,:focus-visible,[aria-expanded=true]){background:var(--hover);outline:none}
+.sidebar-menu .ico{width:15px;height:15px}
+.sidebar-menu .ico svg[stroke]{stroke-width:1.5}
+.sidebar-menu .ico:last-child{width:14px;height:14px;margin-right:-3px;color:var(--muted)}
+.sidebar-menu .cut{flex:1;padding-right:5px}
+.sidebar-menu kbd{color:var(--faint);font:12px "Segoe UI Variable","Segoe UI","Microsoft YaHei UI",sans-serif}
+.sidebar-menu hr{height:1px;margin:4px;border:0;background:var(--line)}
+.sidebar-menu button.danger{color:#e81024}
+.sidebar-menu button.danger:is(:hover,:focus-visible){background:#e8102410}
+:root[data-theme=dark] .sidebar-menu{background:#2b2b2d;box-shadow:0 5px 18px #0004}
+:root[data-theme=dark] .sidebar-menu button.danger{color:#ff848e}
+@keyframes sidebar-fade{from{opacity:.2;transform:translateY(-2px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.sidebar-menu{animation:none}#side .section-toggle .ico{transition:none}}

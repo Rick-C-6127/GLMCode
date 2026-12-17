@@ -1,0 +1,14 @@
+{
+  "name": "glmcode",
+  "version": "1.0.0",
+  "description": "GLMCode · 面向 Windows 的免费开源 AI 桌面工作台",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test --test-concurrency=3 tests/*.test.mjs"
+  }
+}

@@ -1,0 +1,103 @@
+dialog.computer-dialog{
+  position:fixed;inset:0;margin:auto;width:min(492px,calc(100vw - 24px));
+  max-height:calc(100dvh - 36px);padding:0;overflow:hidden;overscroll-behavior:contain;
+  border:1px solid var(--line);border-radius:21px;background:var(--bg);color:var(--text);
+  box-shadow:var(--shadow);-webkit-app-region:no-drag
+}
+.computer-dialog[open]{display:flex;flex-direction:column}
+.computer-dialog::backdrop{background:rgb(0 0 0 / 24%)}
+.computer-dialog header,.computer-dialog footer{display:flex;align-items:center;gap:9px;flex-shrink:0}
+.computer-dialog header{padding:17px 16px 7px 21px}
+.computer-dialog h2{font-size:18px;line-height:1.4;font-weight:600;margin:0;flex:1}
+.computer-dialog header button,.computer-filter button{height:30px;width:30px;color:var(--muted);border-radius:50%}
+.computer-dialog :is(header,.computer-filter) button:hover{color:var(--text)}
+.computer-body{overflow:auto;overscroll-behavior:contain;padding:0 21px 2px}
+.computer-dialog p,.computer-note{margin:0;color:var(--muted);font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+.computer-launch{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:16px 0}
+.computer-launch button{height:34px;border-radius:10px;padding:0 11px;font-size:13px;border:1px solid var(--line)}
+.computer-launch button:first-child .ico{color:var(--accent)}
+.computer-launch button:nth-child(2) svg{color:#139b79}
+.computer-launch button:last-child svg{color:#a563d6}
+[data-theme=dark] .computer-launch button:nth-child(2) svg{color:#62cda7}
+[data-theme=dark] .computer-launch button:last-child svg{color:#cc97ff}
+.computer-filter{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.computer-filter label{display:flex;align-items:center;gap:8px;min-width:0;flex:1;padding:0 11px;height:35px;border-radius:18px;color:var(--muted);border:1px solid var(--line)}
+.computer-filter label:focus-within{border-color:var(--accent)}
+.computer-filter input{padding:0;flex:1;min-width:0;color:var(--text);font-size:13px;outline:none;background:transparent;border:0}
+.computer-filter input::placeholder{color:var(--faint)}
+.computer-windows{display:flex;flex-direction:column;gap:1px;max-height:clamp(96px,32dvh,300px);overflow:auto;overscroll-behavior:contain}
+.computer-windows p{padding:27px 8px;text-align:center}
+.computer-windows p[role=alert]{color:var(--danger)}
+.computer-windows button{text-align:left;gap:12px;padding:9px 12px;min-height:52px;border-radius:11px;outline-offset:-2px}
+.computer-windows button[aria-pressed=true]{background:var(--select)}
+.computer-windows button>.ico{color:var(--muted)}
+.computer-windows button>.ico:last-child{color:var(--text)}
+.computer-windows button[aria-pressed=false]>.ico:last-child{visibility:hidden}
+.computer-windows button span{flex:1;min-width:0}
+.computer-windows button .cut{display:block}
+.computer-windows button small{color:var(--muted);font-size:12px}
+.computer-note{padding:9px 3px 0;unicode-bidi:plaintext}
+.computer-details{display:grid;gap:0;border-radius:14px;background:var(--soft);padding:1px 14px;margin:14px 0 0}
+.computer-details>div{display:grid;grid-template-columns:68px 1fr;gap:12px;padding:10px 0;line-height:1.5}
+.computer-details>div+div{border-top:1px solid var(--line)}
+.computer-details dt{color:var(--muted)}
+.computer-details dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.computer-preview{margin-top:14px}
+.computer-preview strong{font-size:13px;font-weight:500}
+.computer-preview pre{
+  max-height:clamp(90px,25dvh,245px);margin:6px 0 0;padding:10px 12px;border-radius:12px;
+  white-space:break-spaces;word-break:normal;overflow-wrap:anywhere;overflow:auto;unicode-bidi:plaintext;
+  background:var(--soft);border:1px solid var(--line);font:13px/1.65 Consolas,"Microsoft YaHei UI",monospace;
+  color:var(--text);tab-size:4;user-select:text
+}
+.computer-preview pre:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.computer-dialog footer{padding:16px 21px 19px;justify-content:flex-end}
+.computer-dialog footer button{padding:0 18px;min-height:35px;border-radius:18px;background:var(--message)}
+.computer-dialog footer button:hover{background:var(--select)}
+.computer-dialog footer [data-confirm]{background:var(--text);color:var(--bg)}
+.computer-dialog footer [data-confirm]:hover{background:color-mix(in srgb,var(--text) 88%,var(--bg))}
+@media(max-width:430px){
+  .computer-body{padding-inline:15px}
+  .computer-dialog header,.computer-dialog footer{padding-inline:15px}
+  .computer-launch button{flex:1;padding:0 9px}
+}
+@media(max-height:525px){
+  .computer-dialog header{padding-block:8px 2px}
+  .computer-dialog footer{padding-block:8px 12px}
+  .computer-details{margin-top:6px}
+  .computer-details>div{padding:4px 0;font-size:13px}
+  .computer-preview{margin-top:6px}
+  .computer-launch{margin-block:8px}
+}
+@media(prefers-reduced-motion:reduce){dialog.computer-dialog[open]{animation:none}}
+dialog.computer-picker{width:min(540px,calc(100vw - 24px))}
+.computer-picker .computer-modes{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;margin-top:9px;background:var(--message);padding:3px;border-radius:13px}
+.computer-modes button{height:32px;font-size:14px;color:var(--muted);border-radius:10px}
+.computer-modes button[aria-pressed=true]{background:var(--bg);color:var(--text);box-shadow:0 1px 4px #0002;font-weight:500}
+.computer-picker .computer-note{padding:8px 2px 14px}
+.computer-picker .computer-windows{max-height:231px}
+.computer-picker .computer-windows button{font-size:14px;height:57px}
+@media(max-height:840px){.computer-picker .computer-windows{max-height:173px}}
+@media(max-height:660px){.computer-picker .computer-windows{max-height:115px}}
+.computer-picker .computer-launch{margin:11px 0 0}
+.computer-picker .computer-launch button{border-radius:18px;font-size:13px}
+.computer-options{border-top:1px solid var(--line);margin-top:15px;padding:13px 0 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.computer-model,.computer-inputs,.computer-options label{display:flex;align-items:center;gap:7px;min-width:0;font-size:13px}
+.computer-options label{cursor:pointer}
+.computer-options label:has(input:disabled){color:var(--muted);cursor:default}
+.computer-options input{margin:0;flex:none;width:15px;height:15px;accent-color:var(--text)}
+.computer-model{margin-right:auto;max-width:100%;font-weight:500}
+.computer-model small,.computer-picker footer>small{color:var(--muted);font-size:12px;font-weight:400;flex:none}
+.computer-inputs{column-gap:15px;flex-wrap:wrap}
+.computer-options .computer-consent{width:100%;padding:11px 12px;border-radius:11px;background:var(--soft);border:1px solid var(--line);line-height:1.6;gap:8px}
+.computer-picker footer>small{margin-right:auto}
+.computer-picker kbd{font:inherit;border-radius:5px;padding:1px 5px;box-shadow:inset 0 0 0 1px var(--stroke)}
+.computer-live{margin:12px 0;font-size:14px;color:var(--muted)}
+.computer-live>div:first-child{display:flex;align-items:center;gap:8px}
+.computer-live small{font-size:12px;color:var(--faint)}
+.computer-live button{cursor:zoom-in;max-width:100%;overflow:hidden;margin:9px 0 0 24px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+.computer-live img{display:block;object-fit:contain;width:auto;max-width:174px;max-height:102px}
+@media(max-width:380px){
+  .computer-picker footer>small{display:none}
+  .computer-picker .computer-launch button{padding:0 6px}
+}
