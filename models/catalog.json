@@ -1,0 +1,37 @@
+[
+  {
+    "group": "sol",
+    "file": "Qwen3.5-9B-Heretic-Q4_K_M.gguf",
+    "bytes": 5681010688,
+    "sha256": "a5f0304910396b38fd3cddc6653f42e8761a48afeb6e735ad161d513763b158d",
+    "url": "https://huggingface.co/ridloabelian/Qwen3.5-9B-Heretic-GGUF/resolve/427409ee05019e8649d97eb32318045ca8f6206a/Qwen3.5-9B-Heretic-Q4_K_M.gguf"
+  },
+  {
+    "group": "luna",
+    "file": "Qwen3.5-2B-Q4_K_M.gguf",
+    "bytes": 1280835840,
+    "sha256": "aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223",
+    "url": "https://huggingface.co/unsloth/Qwen3.5-2B-GGUF/resolve/f6d5376be1edb4d416d56da11e5397a961aca8ae/Qwen3.5-2B-Q4_K_M.gguf"
+  },
+  {
+    "group": "image",
+    "file": "animagine-xl-4.0.safetensors",
+    "bytes": 6938434056,
+    "sha256": "1d5b43ff75b6ab598502d4c779d2fbfa3dceca51c60c3b609640a60772333916",
+    "url": "https://huggingface.co/cagliostrolab/animagine-xl-4.0/resolve/2b7c1b397761bf5bd3cc42e5b39ec99314a75a96/animagine-xl-4.0.safetensors"
+  },
+  {
+    "group": "edit",
+    "file": "lama_fp32.onnx",
+    "bytes": 208044816,
+    "sha256": "1faef5301d78db7dda502fe59966957ec4b79dd64e16f03ed96913c7a4eb68d6",
+    "url": "https://huggingface.co/Carve/LaMa-ONNX/resolve/c3c0c9e468934d62e79c329e35d82dd09ff8c444/lama_fp32.onnx"
+  },
+  {
+    "group": "edit",
+    "file": "isnet-general-use.onnx",
+    "bytes": 178648008,
+    "sha256": "60920e99c45464f2ba57bee2ad08c919a52bbf852739e96947fbb4358c0d964a",
+    "url": "https://huggingface.co/jellybox/isnet-general-use/resolve/bc3706ce4ee38a3db2c3c58082a92582fcdfcfdc/isnet-general-use_1024.onnx"
+  }
+]
